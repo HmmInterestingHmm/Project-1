@@ -90,6 +90,7 @@ class Ui_main_window(object):
         _translate = QtCore.QCoreApplication.translate
         main_window.setWindowTitle(_translate("main_window", "gui"))
         self.voting_label.setText(_translate("main_window", "Voting Application"))
+        self.id_num.setPlaceholderText(_translate("main_window", "12345678"))
         self.id_label.setText(_translate("main_window", "ID"))
         self.candidate_label.setText(_translate("main_window", "Candidates"))
         self.opt1.setText(_translate("main_window", "Isabella"))

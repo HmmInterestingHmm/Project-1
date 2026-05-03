@@ -1,6 +1,7 @@
 import csv
 from PyQt6.QtWidgets import *
 from gui import *
+import re
 
 class Logic(QMainWindow, Ui_main_window):
     """
@@ -34,6 +35,9 @@ class Logic(QMainWindow, Ui_main_window):
         try:
             num_id = int(self.id_num.text())
             if num_id in self.id_list:
+                raise TypeError
+            str_id = str(self.id_num.text())
+            if re.fullmatch(r"/d{8}", str_id):
                 raise TypeError
 
             if self.opt1.isChecked():
@@ -72,7 +76,7 @@ class Logic(QMainWindow, Ui_main_window):
             font = QtGui.QFont()
             font.setPointSize(14)
             self.outcome_label.setFont(font)
-            self.outcome_label.setText("Error!\n1.)Have a unique ID\n2.)Vote for someone")
+            self.outcome_label.setText("Error!\n1.)Have a unique 8-numbered ID\n2.)Vote for someone")
 
             self.id_num.clear()
 
